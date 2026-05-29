@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>О компании - ОКНА 37</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modal.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="about-page">
+
+    <!-- HEADER -->
+    <div id="header"></div>
+    <div id="modal-container"></div>
+
+    <script>
+        Promise.all([
+            fetch('header.html').then(res => res.text()),
+            fetch('modal.html').then(res => res.text()),
+
+            fetch('auth-modal.html').then(res => res.text())
+
+        ])
+        .then(([headerData, modalData, authData]) => {
+            document.getElementById('header').innerHTML = headerData;
+            document.getElementById('modal-container').innerHTML = modalData + authData;
+
+            initModal(); // теперь точно существует
+            initSearch(); // поиск
+            initAuth();
+
+            updateCounts();
+        });
+    </script>
+
+    <!-- HERO -->
+    <section class="about-hero">
+        <div class="about-hero-content">
+            <h1>О компании ОКНА 37</h1>
+            <p>Мы создаём комфорт и тепло в вашем доме уже более 10 лет</p>
+
+
+        </div>
+    </section>
+
+    <!-- О НАС -->
+    <section class="about-section">
+        <div class="container about-grid">
+
+            <div class="about-text">
+                <h2>Кто мы</h2>
+                <p>
+                    Компания «ОКНА 37» — это команда специалистов, которая занимается
+                    установкой пластиковых окон, дверей и остеклением балконов.
+                </p>
+                <p>
+                    Мы работаем с проверенными материалами, используем современные технологии
+                    и гарантируем качество на каждом этапе.
+                </p>
+
+                <h2>Как с нами связаться</h2>
+
+                <p>
+                    Мы всегда открыты к общению и готовы помочь вам подобрать идеальные решения для вашего дома.
+                    Наша команда быстро отвечает на обращения и сопровождает вас на всех этапах сотрудничества.
+                </p>
+
+                <p>
+                    📞 Наш номер: +7 (493) 000-00-00<br>
+                    📧 Email: info@okna37.ru<br>
+                    📍 Адрес: г. Иваново, ул. Примерная, д. 10
+                </p>
+
+                <p>
+                    Если вы хотите прийти лично — будем рады видеть вас в нашем офисе.
+                    Мы подробно проконсультируем вас, покажем варианты и поможем сделать правильный выбор без лишнего давления.
+                </p>
+            </div>
+
+            <div class="about-boxes">
+                <div class="about-box">
+                    <i class="fas fa-home"></i>
+                    <h3>10+ лет опыта</h3>
+                </div>
+
+                <div class="about-box">
+                    <i class="fas fa-users"></i>
+                    <h3>1000+ клиентов</h3>
+                </div>
+
+                <div class="about-box">
+                    <i class="fas fa-medal"></i>
+                    <h3>Гарантия качества</h3>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ПРЕИМУЩЕСТВА -->
+    <section class="features">
+        <div class="container features-grid">
+
+            <div class="feature">
+                <div class="icon"><i class="fas fa-ruler-combined"></i></div>
+                <h4>Бесплатный замер</h4>
+                <p>Выезд специалиста бесплатно</p>
+            </div>
+
+            <div class="feature">
+                <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                <h4>Гарантия</h4>
+                <p>До 5 лет на установку</p>
+            </div>
+
+            <div class="feature">
+                <div class="icon"><i class="fas fa-credit-card"></i></div>
+                <h4>Рассрочка без переплат</h4>
+                <p>Удобные условия оплаты</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="about-cta">
+        <div class="about-cta-content">
+            <h2>Хотите рассчитать стоимость?</h2>
+            <p>Оставьте заявку — мы перезвоним вам в течение 10 минут</p>
+            <button class="cta-btn" id="openModalBtn">Оставить заявку</button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

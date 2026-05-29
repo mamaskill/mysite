@@ -1,0 +1,957 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* 🔷 HEADER */
+.header {
+    background: #1f5fae;
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.container {
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    
+}
+
+.logo span {
+    color: orange;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.phone {
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    margin-right: 10px;
+    white-space: nowrap;
+    opacity: 0.9;
+    transition: 0.3s;
+}
+
+/* hover эффект */
+.phone:hover {
+    opacity: 1;
+}
+
+.phone i {
+    margin-right: 5px;
+}
+
+/* 🔘 кнопки */
+.btn {
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn.white {
+    background: white;
+}
+
+.btn.orange {
+    background: orange;
+    color: white;
+}
+
+/* 🖼️ HERO */
+.hero {
+    height: 100vh;
+    background: url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* магия параллакса */
+    background-attachment: fixed;
+}
+
+.hero-content {
+    text-align: center;
+    color: #1f3c6d;
+    background: rgba(255,255,255,0.7);
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.hero h1 {
+    font-size: 40px;
+}
+
+.hero h2 {
+    margin-top: 10px;
+}
+
+.hero p {
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+/* 📏 отступ вниз */
+.spacer {
+    height: 10px;
+    background: #f3f3f3;
+}
+
+.cards {
+    padding: 80px 0;
+    background: #f5f5f5;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+/* 🧱 новая карточка */
+.card {
+    height: 250px;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+/* ✨ градиент + текст */
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding: 20px;
+
+    /* градиент */
+    background: linear-gradient(to right, rgba(255,255,255,0.95), rgba(255,255,255,0));
+}
+
+.card-overlay h3 {
+    color: #1f3c6d;
+    margin-bottom: 10px;
+}
+
+/* 🔘 кнопка поверх */
+.card-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.card-btn.blue {
+    background: #1f5fae;
+    color: white;
+}
+
+.card-btn.orange {
+    background: orange;
+    color: white;
+}
+
+/* 🔻 Блок преимуществ */
+.features {
+    padding: 60px 0;
+    background: #f0f0f0;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.feature {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+    color: #1f5fae;
+}
+
+.feature h4 {
+    color: #1f3c6d;
+    margin-bottom: 8px;
+}
+
+.feature p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* 🔵 Кнопка снизу */
+.cta {
+    text-align: center;
+    padding: 5px 0 80px;
+    background: #f0f0f0;
+}
+
+.cta-btn {
+    padding: 15px 40px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    background: #1f5fae;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.cta-btn:hover {
+    background: #174b8a;
+}
+
+
+
+
+/*тут для некст страницы*/
+
+/* 🧾 заголовок страницы */
+.catalog-header {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.catalog-header h1 {
+    font-size: 32px;
+    color: #1f3c6d;
+}
+
+.catalog-header p {
+    color: #555;
+    margin-top: 10px;
+}
+
+/* 🔍 поиск + сортировка */
+.search-sort {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.search-sort input {
+    width: 50%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* 📊 сортировка */
+.sort {
+    position: relative;
+}
+
+/* кнопка */
+.sort-btn {
+    padding: 12px 18px;
+    background: #1f5fae;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* выпадающее меню */
+.sort-dropdown {
+    position: absolute;
+    top: 50px;
+    right: 0;
+
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+
+    width: 240px;
+    padding: 10px 0;
+
+    display: none;
+}
+
+/* один пункт */
+.sort-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+/* убираем ВСЕ лишние отступы */
+.sort-item input {
+    margin: 0;
+    width: 16px;
+    height: 16px;
+    accent-color: orange;
+}
+
+/* текст */
+.sort-item span {
+    font-size: 14px;
+    color: #1f3c6d;
+}
+
+/* hover эффект */
+.sort-item:hover {
+    background: #f5f5f5;
+}
+
+
+/* 🚪 карточки дверей */
+.doors {
+    padding: 40px;
+    background: #f5f5f5;
+}
+
+.doors {
+    padding: 40px;
+    background: #f5f5f5;
+}
+
+/* 🔥 больше колонок */
+.doors-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+/* 📦 карточка двери — вертикально выше */
+.door-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+
+    height: 430px;              /* увеличиваем вертикально ещё больше */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* кнопка внизу */
+}
+
+.door-card:hover {
+    transform: translateY(-5px);
+}
+
+/* 🖼️ картинка двери — удлинённая */
+.door-img {
+    height: 250px;              /* картинка выше для двери */
+    background: #ddd;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+/* текст */
+.door-card h3 {
+    font-size: 14px;
+    color: #1f3c6d;
+}
+
+.door-card p {
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+/* кнопка */
+/* .door-card button {
+    margin-top: 8px;
+    padding: 8px;
+    width: 100%;
+    background: orange;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+} УДАЛИТЬ */
+
+.door-img {
+    height: 300px; /* можно увеличить, если нужно выше */
+    border-radius: 8px;
+    background-color: #f5f5f5; /* фон если прозрачная картинка */
+    
+    /* вот ключевые параметры для полной двери */
+    background-size: contain;   /* помещает всю дверь внутри блока */
+    background-repeat: no-repeat;
+    background-position: center bottom; /* ставим по центру и низу */
+}
+
+/* .door-card button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: orange;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+} ТОЖЕ УДАЛИТЬ*/
+
+
+/*параллакс*/
+/* 🚪 HERO для страницы дверей */
+.doors-hero {
+    height: 350px;
+
+    background: url("https://images.unsplash.com/photo-1600585152220-90363fe7e115") center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-attachment: fixed;
+}
+
+.doors-hero-content {
+    background: rgba(255,255,255,0.75);
+    padding: 25px 40px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.doors-hero h1 {
+    color: #1f3c6d;
+    font-size: 32px;
+}
+
+.doors-hero p {
+    margin-top: 10px;
+    color: #444;
+}
+
+/* отступ для страницы дверей под фиксированный хэдер */
+body.doors-page .doors-hero {
+    margin-top: 60px; /* высота header - подстрой под реальную */
+}
+
+/* небольшой отступ между параллаксом и поиском */
+.search {
+    margin-top: 20px; /* можно увеличить/уменьшить */
+    text-align: center;
+}
+
+
+/* хз что */
+.windows-page .doors-hero {
+    background: url("https://images.unsplash.com/photo-1722649936031-927947ddf747?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") center/cover no-repeat;
+    background-attachment: fixed;
+}
+
+.doors-page .doors-hero {
+    background: url("https://images.unsplash.com/photo-1600585152220-90363fe7e115") center/cover no-repeat;
+    background-attachment: fixed;
+}
+
+.balconies-page .doors-hero {
+    background: url("https://images.unsplash.com/photo-1722247482658-50979a481b37?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") center/cover no-repeat;
+    background-attachment: fixed;
+}
+
+.interior-page .doors-hero {
+    background: url("https://images.unsplash.com/photo-1615874959474-d609969a20ed") center/cover no-repeat;
+    background-attachment: fixed;
+}
+
+
+/* 🍔 бургер */
+.burger {
+    position: relative;
+    cursor: pointer;
+    padding-bottom: 5px 0;
+}
+
+.burger-menu {
+    position: absolute;
+    top: 100%; /* ✅ ключевая правка */
+    left: 0;
+
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+
+    padding: 10px 0;
+    width: 220px;
+
+    display: none;
+}
+
+/* пункты */
+.burger-menu a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #1f3c6d;
+    font-size: 14px;
+}
+
+.burger-menu a:hover {
+    background: #f5f5f5;
+}
+
+
+.burger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: white;
+    margin: 4px 0;
+    border-radius: 2px;
+}
+
+.burger.open .burger-menu {
+    display: block;
+}
+
+/* hover работает ТОЛЬКО если НЕ закреплено */
+.burger:not(.open):hover .burger-menu {
+    display: block;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* круглая кнопка */
+.icon-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1f5fae;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+/* hover */
+.icon-btn:hover {
+    background: orange;
+    color: white;
+}
+
+/* иконка */
+.icon-btn i {
+    font-size: 16px;
+}
+
+/* 🔴 бейдж (кол-во товаров) */
+.badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+
+    background: orange;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =========================
+   ABOUT PAGE
+========================= */
+
+.about-hero {
+    height: 350px;
+    background: url("https://images.unsplash.com/photo-1581090700227-1e8e7f2b0f4d") center/cover no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-hero-content {
+    background: rgba(255,255,255,0.8);
+    padding: 30px 50px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.about-hero h1 {
+    color: #1f3c6d;
+    font-size: 34px;
+}
+
+.about-hero p {
+    margin-top: 10px;
+    color: #444;
+}
+
+/* секция */
+.about-section {
+    padding: 70px 0;
+    background: #f5f5f5;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+/* текст */
+.about-text h2 {
+    font-size: 28px;
+    color: #1f3c6d;
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+/* блоки */
+.about-boxes {
+    display: grid;
+    gap: 15px;
+}
+
+.about-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.about-box:hover {
+    transform: translateY(-5px);
+}
+
+.about-box i {
+    font-size: 28px;
+    color: #1f5fae;
+    margin-bottom: 10px;
+}
+
+.about-box h3 {
+    font-size: 16px;
+    color: #1f3c6d;
+}
+
+/* CTA */
+.about-cta {
+    padding: 50px 0;
+    text-align: center;
+    background: #1f5fae;
+    color: white;
+}
+
+.about-cta-content h2 {
+    font-size: 28px;
+}
+
+.about-cta-content p {
+    margin-top: 10px;
+    opacity: 0.9;
+}
+
+.about-cta .cta-btn {
+    margin-top: 20px;
+    background: orange;
+}
+
+body.about-page {
+    background: url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d")
+    center/cover no-repeat fixed;
+}
+
+
+/* =======РАЗДЕЛ ОТЗЫВЫ КЛИЕНОВ============ */
+
+/* ======= РАЗДЕЛ ОТЗЫВЫ КЛИЕНТОВ ======= */
+
+/* HERO */
+.reviews-hero {
+    height: 300px;
+    background: url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d") center/cover no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reviews-hero-content {
+    background: rgba(255,255,255,0.85);
+    padding: 25px 40px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 700px;
+}
+
+.reviews-hero h1 {
+    color: #1f3c6d;
+    font-size: 34px;
+}
+
+.reviews-hero p {
+    margin-top: 10px;
+    color: #444;
+}
+
+/* ===== ВСТУПЛЕНИЕ ===== */
+.reviews-intro {
+    text-align: left; /* ВАЖНО: как в "О компании" */
+    margin: 10px 0 40px;
+}
+
+.reviews-intro h2 {
+    font-size: 28px;
+    color: #1f3c6d;
+    margin-bottom: 10px;
+}
+
+.reviews-intro p {
+    color: #555;
+    max-width: 700px;
+    line-height: 1.6;
+}
+
+.reviews-intro p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.reviews-intro p + h2 {
+    margin-top: 40px;
+}
+
+/* ===== СЕТКА ===== */
+.reviews-grid {
+    display: grid;
+    gap: 20px;
+    margin-bottom: 80px; /* чтобы не липло к нижним блокам */
+}
+
+/* ===== КАРТОЧКА ОТЗЫВА ===== */
+.review-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+
+    /* анимация появления */
+    transform: translateX(-80px);
+    opacity: 0;
+    transition: 0.6s ease;
+
+    /* чуть больше “воздуха” */
+    line-height: 1.6;
+}
+
+/* активное появление */
+.review-card.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* верх карточки */
+.review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.review-top h3 {
+    color: #1f3c6d;
+    font-size: 16px;
+}
+
+/* звезды */
+.stars {
+    color: orange;
+    font-size: 14px;
+}
+
+/* текст отзыва */
+.review-card p {
+    color: #555;
+    font-size: 14px;
+}
+
+/* ===== ОТСТУПЫ ОТ ДРУГИХ БЛОКОВ ===== */
+
+/* от hero вниз */
+.reviews-section {
+    padding: 100px 0 80px;
+    background: #f5f5f5;
+}
+
+/* ======ЗДЕСЬ КОНЕЦ РАЗДЕЛА ОТЗЫВЫ КЛИЕНТОВ===== */
+
+/* =========================
+   КНОПКИ В КАРТОЧКЕ ТОВАРА
+========================= */
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* главная кнопка */
+.order-btn {
+    flex: 1;
+
+    padding: 10px 14px;
+
+    background: orange;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+/* hover */
+.order-btn:hover {
+    background: #e69500;
+}
+
+/* маленькие кнопки */
+.action-btn {
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #f3f5f8;
+    color: #1f5fae;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+/* иконка */
+.action-btn i {
+    font-size: 15px;
+}
+
+/* hover */
+.action-btn:hover {
+    background: #1f5fae;
+    color: white;
+}
+
+/* активное состояние */
+.action-btn.active {
+    background: orange;
+    color: white;
+}
+
+
+/* =====ИКОНКИ КОРЗИНА ИЗБР===== */
+.header-icon {
+    position: relative;
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.badge {
+    position: absolute;
+
+    top: -8px;
+    right: -10px;
+
+    background: orange;
+    color: white;
+
+    width: 18px;
+    height: 18px;
+
+    border-radius: 50%;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

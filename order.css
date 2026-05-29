@@ -1,0 +1,116 @@
+/* 🧾 заголовок */
+.order-header {
+    margin-top: 100px; /* из-за фикс хедера */
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.order-header h1 {
+    font-size: 36px;
+    color: #1f5fae;
+    font-weight: bold;
+}
+
+.order-header p {
+    margin-top: 10px;
+    color: #555;
+    font-size: 16px;
+}
+
+/* 📦 блок формы */
+.order-section {
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.order-box {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    width: 1000px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* 🖼️ картинка */
+.order-image img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* 📝 форма */
+.order-form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* подписи */
+.order-form label {
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #1f3c6d;
+}
+
+/* поля */
+.order-form input,
+.order-form textarea {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    width: 100%;
+}
+
+.order-form textarea {
+    resize: none;
+    height: 80px;
+}
+
+/* чекбокс */
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.checkbox input {
+    width: 16px;
+    height: 16px;
+    accent-color: orange;
+}
+
+/* кнопка */
+.order-btn {
+    margin-top: 20px;
+    padding: 14px;
+    background: orange;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+}
+
+.order-btn:hover {
+    background: #e69500;
+}
+
+/* хз что */
+.order-image h3 {
+    margin-top: 10px;
+    color: #1f3c6d;
+}
+
+.order-image p {
+    font-weight: bold;
+    margin-top: 5px;
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Оформление заказа</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="order.css">
+    <link rel="stylesheet" href="modal.css">
+
+    <!-- иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="order-page">
+
+    <!-- js header -->
+
+<div id="header"></div>
+<div id="modal-container"></div>
+
+<script>
+        Promise.all([
+            fetch('header.html').then(res => res.text()),
+            fetch('modal.html').then(res => res.text()),
+
+            fetch('auth-modal.html').then(res => res.text())
+
+        ])
+        .then(([headerData, modalData, authData]) => {
+            document.getElementById('header').innerHTML = headerData;
+            document.getElementById('modal-container').innerHTML = modalData + authData;
+
+            initModal(); // теперь точно существует
+            initSearch(); // поиск
+            initAuth();
+
+            updateCounts();
+        });
+</script>
+
+
+<!-- 🧾 ЗАГОЛОВОК -->
+<section class="order-header">
+    <h1>Оформление заказа</h1>
+    <p>Вы заполняете заявку — мы звоним и подтверждаем заказ</p>
+</section>
+
+<!-- 📦 ФОРМА -->
+<section class="order-section">
+    <div class="order-box">
+
+        <!-- 🖼️ КАРТИНКА -->
+<div class="order-image">
+    <img id="order-img" src="" alt="">
+    <h3 id="order-title"></h3>
+    <p id="order-price"></p>
+</div>
+
+        <!-- 📝 ФОРМА -->
+        <form class="order-form">
+
+            <label>Адрес</label>
+            <input type="text" placeholder="Введите адрес">
+
+            <label>Номер телефона</label>
+            <input type="tel" placeholder="+7 (___) ___-__-__">
+
+            <label>Ваше ФИО</label>
+            <input type="text" placeholder="Иванов Иван Иванович">
+
+            <label>E-mail</label>
+            <input type="email" placeholder="example@mail.ru">
+
+            <label>Комментарий</label>
+            <textarea placeholder="Дополнительная информация"></textarea>
+
+            <!-- чекбокс -->
+            <div class="checkbox">
+                <input type="checkbox" id="agree">
+                <label for="agree">Согласен на обработку персональных данных</label>
+            </div>
+
+            <button type="submit" class="order-btn">Оформить заказ</button>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- 🔻 ПРЕИМУЩЕСТВА -->
+<section class="features">
+    <div class="container features-grid">
+
+        <div class="feature">
+            <div class="icon"><i class="fas fa-ruler-combined"></i></div>
+            <h4>Бесплатный замер</h4>
+            <p>Выезд специалиста бесплатно</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon"><i class="fas fa-shield-alt"></i></div>
+            <h4>Гарантия и качество</h4>
+            <p>Гарантия на все виды работ</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon"><i class="fas fa-credit-card"></i></div>
+            <h4>Рассрочка без переплат</h4>
+            <p>Выгодные условия оплаты</p>
+        </div>
+
+    </div>
+</section>
+
+<script src="script.js"></script>
+<script>
+    const product = JSON.parse(localStorage.getItem('orderProduct'));
+
+    if (product) {
+        document.getElementById('order-img').src = product.img;
+        document.getElementById('order-title').innerText = product.title;
+        document.getElementById('order-price').innerText = product.price;
+    }
+</script>
+
+</body>
+</html>

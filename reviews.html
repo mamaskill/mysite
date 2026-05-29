@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Отзывы клиентов - ОКНА 37</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modal.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="reviews-page">
+
+    <!-- HEADER -->
+    <div id="header"></div>
+    <div id="modal-container"></div>
+
+    <script>
+        Promise.all([
+            fetch('header.html').then(res => res.text()),
+            fetch('modal.html').then(res => res.text()),
+
+            fetch('auth-modal.html').then(res => res.text())
+
+        ])
+        .then(([headerData, modalData, authData]) => {
+            document.getElementById('header').innerHTML = headerData;
+            document.getElementById('modal-container').innerHTML = modalData + authData;
+
+            initModal(); // теперь точно существует
+            initSearch(); // поиск
+            initAuth();
+
+            updateCounts();
+        });
+    </script>
+
+    <!-- HERO -->
+    <section class="reviews-hero">
+        <div class="reviews-hero-content">
+            <h1>Отзывы клиентов</h1>
+            <p>Реальные впечатления наших клиентов о работе компании</p>
+        </div>
+    </section>
+
+    <!-- HEADER TEXT -->
+    <section class="reviews-section">
+        <div class="container">
+
+            <div class="reviews-intro">
+                <h2>Наши клиенты доверяют нам</h2>
+
+                <p>
+                    Мы ценим каждое мнение и внимательно относимся к каждому отзыву.
+                </p>
+
+                <p>
+                    Для нас важно не просто выполнить работу, а добиться результата, который действительно устраивает клиента.
+                    Благодаря обратной связи мы постоянно улучшаем качество сервиса и становимся лучше с каждым днём.
+                </p>
+
+                <h2>Мнение и отзывы</h2>
+
+                <p>
+                    Здесь представлены впечатления людей, которые уже воспользовались нашими услугами.
+                    Это опыт наших клиентов, который помогает новым заказчикам сделать правильный выбор.
+                </p>
+            </div>
+
+            <div class="reviews-grid">
+
+                <div class="review-card">
+                    <div class="review-top">
+                        <h3>Мария</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                    <p>
+                        Очень хороший магазин! Всё сделали быстро и качественно.
+                        Монтаж прошёл аккуратно, без задержек. Результатом очень довольна.
+                    </p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-top">
+                        <h3>Аноним</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                    <p>
+                        Заказывал окна — всё на высшем уровне. Цена адекватная, установка быстрая.
+                        Рекомендую.
+                    </p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-top">
+                        <h3>Игорь</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                    <p>
+                        Отличный сервис. Всё объяснили, помогли выбрать, установили без проблем.
+                        Очень доволен работой компании.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+        <section class="features">
+        <div class="container features-grid">
+
+            <div class="feature">
+                <div class="icon"><i class="fas fa-ruler-combined"></i></div>
+                <h4>Бесплатный замер</h4>
+                <p>Выезд специалиста бесплатно</p>
+            </div>
+
+            <div class="feature">
+                <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                <h4>Гарантия</h4>
+                <p>До 5 лет на установку</p>
+            </div>
+
+            <div class="feature">
+                <div class="icon"><i class="fas fa-credit-card"></i></div>
+                <h4>Рассрочка без переплат</h4>
+                <p>Удобные условия оплаты</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="about-cta">
+        <div class="about-cta-content">
+            <h2>Хотите рассчитать стоимость?</h2>
+            <p>Оставьте заявку — мы перезвоним вам в течение 10 минут</p>
+            <button class="cta-btn" id="openModalBtn">Оставить заявку</button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

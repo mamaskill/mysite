@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Окна 37</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modal.css">
+
+    <!-- иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="doors-page">
+
+    <!-- js header-->
+
+
+<div id="header"></div>
+<div id="modal-container"></div>
+
+<script>
+Promise.all([
+    fetch('header.html').then(res => res.text()),
+    fetch('modal.html').then(res => res.text()),
+
+    fetch('auth-modal.html').then(res => res.text())
+
+])
+.then(([headerData, modalData, authData]) => {
+    document.getElementById('header').innerHTML = headerData;
+    document.getElementById('modal-container').innerHTML = modalData + authData;
+
+    initModal(); // теперь точно существует
+    initSearch(); // поиск
+    initAuth();
+
+    updateCounts();
+});
+</script>
+
+<!-- 🧱 ОТСТУП (из-за fixed header) -->
+<!-- <div style="height:80px;"></div> -->
+
+<!-- 🧾 ЗАГОЛОВОК -->
+<section class="doors-hero">
+    <div class="doors-hero-content">
+        <h1>Выбор входной двери</h1>
+        <p>Большой выбор входных дверей с установкой в Иваново и области</p>
+    </div>
+</section>
+
+<!-- 🔍 ПОИСК и сортировка-->
+<section class="search-sort">
+    <input type="text" class="search-input" placeholder="Поиск двери...">
+
+    <div class="sort">
+        <button class="sort-btn">Сортировка ▾</button>
+
+        <div class="sort-dropdown">
+            <label class="sort-item">
+                <input type="radio" name="sort">
+                <span>По популярности</span>
+            </label>
+
+            <label class="sort-item">
+                <input type="radio" name="sort">
+                <span>По рейтингу</span>
+            </label>
+
+            <label class="sort-item">
+                <input type="radio" name="sort">
+                <span>По возрастанию цены</span>
+            </label>
+
+            <label class="sort-item">
+                <input type="radio" name="sort">
+                <span>По убыванию цены</span>
+            </label>
+
+            <label class="sort-item">
+                <input type="radio" name="sort">
+                <span>По новинкам</span>
+            </label>
+        </div>
+    </div>
+</section>
+
+<!-- 🚪 КАРТОЧКИ ДВЕРЕЙ -->
+<section class="doors">
+    <div class="doors-grid">
+
+        <div class="door-card">
+            <img class="door-img" src="images/door1.avif" alt="Классик Стальной">
+            <h3>Классик Стальной</h3>
+            <p>22 900 ₽</p>
+            <div class="card-actions">
+
+                <button class="order-btn" onclick="orderProduct(this)">
+                    Заказать
+                </button>
+
+                <button class="action-btn favorite-btn">
+                    <i class="fas fa-heart"></i>
+                </button>
+
+                <button class="action-btn cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                </button>
+
+             </div>
+        </div>
+
+        <div class="door-card">
+            <img class="door-img" src="images/door2.avif" alt="Элит Сейф">
+            <h3>Элит Сейф</h3>
+            <p>27 500 ₽</p>
+           <div class="card-actions">
+
+                <button class="order-btn" onclick="orderProduct(this)">
+                    Заказать
+                </button>
+
+                <button class="action-btn favorite-btn">
+                    <i class="fas fa-heart"></i>
+                </button>
+
+                <button class="action-btn cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <div class="door-card">
+            <img class="door-img" src="images/door3.avif" alt="Белый Loft">
+            <h3>Белый Loft</h3>
+            <p>24 900 ₽</p>
+            <div class="card-actions">
+
+                <button class="order-btn" onclick="orderProduct(this)">
+                    Заказать
+                </button>
+
+                <button class="action-btn favorite-btn">
+                    <i class="fas fa-heart"></i>
+                </button>
+
+                <button class="action-btn cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <div class="door-card">
+            <img class="door-img" src="images/door4.avif" alt="Модерн Премиум">
+            <h3>Модерн Премиум</h3>
+            <p>23 500 ₽</p>
+            <div class="card-actions">
+
+                <button class="order-btn" onclick="orderProduct(this)">
+                    Заказать
+                </button>
+
+                <button class="action-btn favorite-btn">
+                    <i class="fas fa-heart"></i>
+                </button>
+
+                <button class="action-btn cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <div class="door-card">
+            <img class="door-img" src="images/door5.jpg" alt="Дубовая классика">
+            <h3>Дубовая классика</h3>
+            <p>26 000 ₽</p>
+            <div class="card-actions">
+
+                <button class="order-btn" onclick="orderProduct(this)">
+                    Заказать
+                </button>
+
+                <button class="action-btn favorite-btn">
+                    <i class="fas fa-heart"></i>
+                </button>
+
+                <button class="action-btn cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <div class="door-card">
+            <img class="door-img" src="images/door7.avif" alt="Скандинавская дверь">
+            <h3>Скандинавская дверь</h3>
+            <p>21 500 ₽</p>
+                        <div class="card-actions">
+
+                <button class="order-btn" onclick="orderProduct(this)">
+                    Заказать
+                </button>
+
+                <button class="action-btn favorite-btn">
+                    <i class="fas fa-heart"></i>
+                </button>
+
+                <button class="action-btn cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <div class="door-card">
+            <img class="door-img" src="images/door6.png" alt="Черный премиум">
+            <h3>Черный премиум</h3>
+            <p>28 000 ₽</p>
+                        <div class="card-actions">
+
+                <button class="order-btn" onclick="orderProduct(this)">
+                    Заказать
+                </button>
+
+                <button class="action-btn favorite-btn">
+                    <i class="fas fa-heart"></i>
+                </button>
+
+                <button class="action-btn cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <div class="door-card">
+            <img class="door-img" src="images/door8.png" alt="Прозрачная панель">
+            <h3>Прозрачная панель</h3>
+            <p>24 000 ₽</p>
+                        <div class="card-actions">
+
+                <button class="order-btn" onclick="orderProduct(this)">
+                    Заказать
+                </button>
+
+                <button class="action-btn favorite-btn">
+                    <i class="fas fa-heart"></i>
+                </button>
+
+                <button class="action-btn cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                </button>
+
+            </div>
+        </div>
+<!-- 
+        <div class="door-card">
+            <img class="door-img" src="https://media.istockphoto.com/id/1098765432/de/foto/brown-wooden-door.jpg?s=1024x1024&w=is&k=20&c=7dH9FZyL8p9V2F5N8sG1M7K3pL8J9R1kDqHw5Lh0=" alt="Коричневая дверь">
+            <h3>Коричневая дверь</h3>
+            <p>25 000 ₽</p>
+            <button>Заказать</button>
+        </div>
+
+        <div class="door-card">
+            <img class="door-img" src="https://media.istockphoto.com/id/1023456789/de/foto/modern-door-gray.jpg?s=1024x1024&w=is&k=20&c=9hP2Z3FZL8p9V2F5N8sG1M7K3pL8J9R1kDqHw5Lh0=" alt="Серый Loft">
+            <h3>Серый Loft</h3>
+            <p>29 000 ₽</p>
+            <button>Заказать</button>
+        </div> -->
+
+    </div>
+</section>
+
+<!-- 🔻 ПРЕИМУЩЕСТВА -->
+<section class="features">
+    <div class="container features-grid">
+
+        <div class="feature">
+            <div class="icon"><i class="fas fa-ruler-combined"></i></div>
+            <h4>Бесплатный замер</h4>
+            <p>Выезд специалиста бесплатно</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon"><i class="fas fa-shield-alt"></i></div>
+            <h4>Гарантия и качество</h4>
+            <p>Гарантия на все виды работ</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon"><i class="fas fa-credit-card"></i></div>
+            <h4>Рассрочка без переплат</h4>
+            <p>Выгодные условия оплаты</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- 🔵 КНОПКА -->
+<!-- <section class="cta">
+    <button class="cta-btn">Вызвать замерщика</button>
+</section> -->
+
+<script src="script.js"></script>
+</body>
+</html>

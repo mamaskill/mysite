@@ -1,0 +1,69 @@
+<div class="modal" id="authModal">
+
+    <div class="modal-content auth-content">
+
+        <span class="modal-close" id="closeAuth">&times;</span>
+
+        <!-- ВХОД -->
+        <div id="loginForm">
+
+            <h2>Вход в аккаунт</h2>
+
+            <p class="modal-subtitle">
+                Войдите в свой аккаунт
+            </p>
+
+            <div class="form-group">
+                <label>Логин</label>
+                <input type="text" id="loginUsername" placeholder="Введите логин">
+            </div>
+
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="loginPassword" placeholder="Введите пароль">
+            </div>
+
+            <button class="modal-btn" id="loginBtn">
+                Войти
+            </button>
+
+            <p class="auth-switch">
+                Нет аккаунта?
+                <span id="showRegister">Зарегистрироваться</span>
+            </p>
+
+        </div>
+
+        <!-- РЕГИСТРАЦИЯ -->
+        <div id="registerForm" style="display:none;">
+
+            <h2>Регистрация</h2>
+
+            <p class="modal-subtitle">
+                Создайте аккаунт
+            </p>
+
+            <div class="form-group">
+                <label>Логин</label>
+                <input type="text" id="registerUsername" placeholder="Придумайте логин">
+            </div>
+
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="registerPassword" placeholder="Придумайте пароль">
+            </div>
+
+            <button class="modal-btn" id="registerBtn">
+                Зарегистрироваться
+            </button>
+
+            <p class="auth-switch">
+                Уже есть аккаунт?
+                <span id="showLogin">Войти</span>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>

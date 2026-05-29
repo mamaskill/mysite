@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Окна 37</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modal.css"> <!-- ВОТ ЭТО НУЖНО -->
+
+    <!-- иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="home-page">
+
+    <!-- js header-->
+
+<div id="header"></div>
+<div id="modal-container"></div>
+
+<script>
+        Promise.all([
+            fetch('header.html').then(res => res.text()),
+            fetch('modal.html').then(res => res.text()),
+
+            fetch('auth-modal.html').then(res => res.text())
+
+        ])
+        .then(([headerData, modalData, authData]) => {
+            document.getElementById('header').innerHTML = headerData;
+            document.getElementById('modal-container').innerHTML = modalData + authData;
+
+            initModal(); // теперь точно существует
+            initSearch(); // поиск
+            initAuth();
+
+            updateCounts();
+        });
+</script>
+
+
+<!-- 🖼️ Главный экран -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>УСТАНОВКА ОКОН И ДВЕРЕЙ</h1>
+        <h2>В ИВАНОВО И ОБЛАСТИ</h2>
+        <p>Выберите то, что вам нужно!</p>
+    </div>
+</section>
+
+<!-- 🧱 КАРТОЧКИ -->
+<section class="cards">
+    <div class="container cards-grid">
+
+        <div class="card"
+            style="background-image: url('https://images.unsplash.com/photo-1722649936031-927947ddf747?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+            <div class="card-overlay">
+                <h3>Пластиковые окна</h3>
+                <a href="windows.html">
+                    <button class="card-btn blue">Выбрать окна</button>
+                </a>
+            </div>
+        </div>
+
+        <div class="card"
+            style="background-image: url('https://images.unsplash.com/photo-1722247482658-50979a481b37?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+            <div class="card-overlay">
+                <h3>Балконы и лоджии</h3>
+                <a href="balconies.html">
+                    <button class="card-btn blue">Остекление балкона</button>
+                </a>
+            </div>
+        </div>
+
+        <div class="card" style="background-image: url('https://images.unsplash.com/photo-1600585152220-90363fe7e115');">
+            <div class="card-overlay">
+                <h3>Входные двери</h3>
+                <a href="doors.html">
+                    <button class="card-btn orange">Выбрать дверь</button>
+                </a>
+            </div>
+        </div>
+
+        <div class="card" style="background-image: url('https://images.unsplash.com/photo-1615874959474-d609969a20ed');">
+            <div class="card-overlay">
+                <h3>Межкомнатные двери</h3>
+                <a href="interior-doors.html">
+                    <button class="card-btn orange">Выбрать дверь</button>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- 🔻 ПРЕИМУЩЕСТВА -->
+<section class="features">
+    <div class="container features-grid">
+
+        <div class="feature">
+            <div class="icon"><i class="fas fa-ruler-combined"></i></div>
+            <h4>Бесплатный замер</h4>
+            <p>Выезд специалиста бесплатно</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon"><i class="fas fa-shield-alt"></i></div>
+            <h4>Гарантия и качество</h4>
+            <p>Гарантия на все виды работ</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon"><i class="fas fa-credit-card"></i></div>
+            <h4>Рассрочка без переплат</h4>
+            <p>Выгодные условия оплаты</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- 🔵 КНОПКА -->
+<!-- <section class="cta">
+    <button class="cta-btn">Вызвать замерщика</button>
+</section> -->
+
+<!-- просто отступ вниз -->
+<div class="spacer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
